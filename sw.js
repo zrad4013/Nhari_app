@@ -4,6 +4,7 @@ addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(F
 addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('nhari-') && x !== C).map(x => caches.delete(x)))).then(() => clients.claim())));
 addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  if (/\/(i|wa)\//.test(e.request.url)) return; // صفحات الإشهار ما كتخزنش
   e.respondWith((async () => {
     const c = await caches.open(C);
     try {
